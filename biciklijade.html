@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biciklijade - BK Rama Zagreb</title>
+    <script>
+        (function() {
+            const spremljenaTema = localStorage.getItem("tema");
+            if (spremljenaTema === "tamno") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="vrh">
+    <div class="header">
+        <h1>Biciklijade</h1>
+        <p>Naše vožnje i uspomene</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Početna</a>
+        <a href="o_nama.html">O nama</a>
+        <a href="biciklijade.html" class="active">Biciklijade</a>
+        <a href="novosti.html">Novosti</a>
+        <a href="kontakt.html">Kontakt</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Tamni način</button>
+    </div>
+
+    <div class="main">
+        <h2>Biciklijade našeg kluba</h2>
+        <p>
+            Tijekom godine BK Rama Zagreb organizira različite biciklijade koje okupljaju članove kluba,
+            prijatelje i zajednicu – bilo u čast obljetnica, maratona, memorijalnih događanja
+            ili jednostavno zbog zajedničkog druženja i rekreacije.
+        </p>
+        <p>
+            Tri najpoznatije biciklijade koje redovito okupljaju veliki broj sudionika su:
+        </p>
+        <ul>
+            <li><a href="#brzi">Memorijalna biciklijada "Marijofil Crnjac - Brzi"</a></li>
+            <li><a href="#rodjendanska">Rođendanska biciklijada</a></li>
+            <li><a href="#vukovar">Biciklistički maraton "Srcem za Vukovar"</a></li>
+        </ul>
+        <p>
+            Klikom na naziv biciklijade automatski ćete biti preusmjereni na njen opis niže na stranici.
+        </p>
+    </div>
+
+    <div class="main" id="brzi">
+        <h2>Biciklijada "Marijofil Crnjac - Brzi"</h2>
+        <div class="biciklijada-sadrzaj">
+            <div class="biciklijada-tekst">
+                <p>
+                    Biciklijada u čast našeg prerano preminulog člana Marijofila Crnjca, poznatog pod nadimkom "Brzi",
+                    održava se svake godine i okuplja članove kluba, prijatelje te sve ljubitelje biciklizma.
+                    Brzi je bio simbol energije, dobrote i ljubavi prema biciklu. Njegova posvećenost klubu i zajednici
+                    ostavila je neizbrisiv trag.
+                </p>
+                <p>
+                    Biciklijada kreće iz Zagreba te vodi kroz simbolične rute koje je i sam Brzi često vozio.
+                    Vožnja je lagana, namijenjena svima, a završava zajedničkim druženjem, prisjećanjem i slavljenjem
+                    života našeg dragog prijatelja.
+                </p>
+                <p><em>Brzi, hvala ti na svemu. Tvoja vožnja nikad ne staje u našim srcima.</em></p>
+            </div>
+            <aside class="info-kartica">
+                <h3>Kratke informacije</h3>
+                <p><strong>Vrsta:</strong> memorijalna biciklijada</p>
+                <p><strong>Ruta:</strong> Zagreb – Velika Gorica</p>
+                <p><strong>Sudionici:</strong> članovi, prijatelji i obitelj</p>
+                <p><strong>Obilježje:</strong> vožnja u znak sjećanja</p>
+            </aside>
+        </div>
+
+        <h3>Fotografije s biciklijade:</h3>
+        <div class="slideshow">
+            <img src="slike/brzi1.jpg" class="active" alt="Brzi 1">
+            <img src="slike/brzi2.jpg" alt="Brzi 2">
+            <img src="slike/brzi3.jpg" alt="Brzi 3">
+            <img src="slike/brzi4.jpg" alt="Brzi 4">
+            <img src="slike/brzi5.jpg" alt="Brzi 5">
+            <img src="slike/brzi6.jpg" alt="Brzi 6">
+        </div>
+    </div>
+
+    <div class="main" id="rodjendanska">
+        <h2>Rođendanska biciklijada</h2>
+        <div class="biciklijada-sadrzaj">
+            <div class="biciklijada-tekst">
+                <p>
+                    Rođendanska biciklijada tradicionalno se održava svake godine u jesenskim mjesecima, oko listopada,
+                    u čast osnutka našeg kluba. Okupljanje članova započinje jutarnjom kavom u našoj bazi – caffe baru
+                    Double A, gdje se uz smijeh i prisjećanje na prošle vožnje stvara ugodna atmosfera prije polaska.
+                </p>
+                <p>
+                    Ruta je uvijek pažljivo odabrana kako bi bila obiteljskog karaktera, lagana i pristupačna svim dobnim
+                    skupinama – od najmlađih do najstarijih članova. Cilj je zajedničko druženje, vožnja i slavlje uz tortu,
+                    glazbu i veselo društvo na lokaciji koju svake godine posebno biramo.
+                </p>
+                <p>
+                    Rođendanska biciklijada simbolizira zajedništvo, tradiciju i ljubav prema biciklizmu. To je dan kada
+                    slavimo sve ono što BK Rama Zagreb predstavlja – prijateljstvo, obitelj i strast prema dva kotača.
+                </p>
+            </div>
+            <aside class="info-kartica">
+                <h3>Kratke informacije</h3>
+                <p><strong>Vrsta:</strong> klupska obljetnica</p>
+                <p><strong>Vrijeme:</strong> listopad</p>
+                <p><strong>Polazak:</strong> caffe bar Double A</p>
+                <p><strong>Obilježje:</strong> zajedničko druženje i slavlje</p>
+            </aside>
+        </div>
+
+        <h3>Fotografije s rođendanske biciklijade:</h3>
+        <div class="slideshow">
+            <img src="slike/rodjendan1.jpg" class="active" alt="Rođendanska 1">
+            <img src="slike/rodjendan2.jpg" alt="Rođendanska 2">
+            <img src="slike/rodjendan3.jpg" alt="Rođendanska 3">
+            <img src="slike/rodjendan4.jpg" alt="Rođendanska 4">
+        </div>
+    </div>
+
+    <div class="main" id="vukovar">
+        <h2>Biciklistički maraton "Srcem za Vukovar"</h2>
+        <div class="biciklijada-sadrzaj">
+            <div class="biciklijada-tekst">
+                <p>
+                    Biciklistički maraton <strong>"Srcem za Vukovar"</strong> pokrenut je s ciljem očuvanja
+                    sjećanja na žrtvu Vukovara i Škabrnje, te u znak zahvalnosti svim braniteljima.
+                    BK Rama Zagreb već tradicionalno organizira ovu zahtjevnu, ali srcu blisku vožnju
+                    kroz više dana i više od 300 kilometara puta.
+                </p>
+                <p>
+                    Na vožnji sudjeluju članovi BK Rama Zagreb i prijateljskih klubova iz cijele Hrvatske,
+                    uz podršku obitelji i zajednice. Maraton simbolično započinje paljenjem lampiona
+                    ispred spomenika hrvatskim braniteljima, nakon čega biciklisti kreću prema Slavoniji.
+                    Unatoč vremenskim uvjetima poput kiše, hladnoće i vjetra, maratonci ne odustaju —
+                    voze s ponosom, ustrajno i dostojanstveno.
+                </p>
+                <p>
+                    Putem ih dočekuju lokalne zajednice koje ih srdačno primaju uz tople riječi,
+                    obroke i podršku. Posebna stajanja uključuju mjesta poput Rovišća, Špišić Bukovice,
+                    Slatine i Osijeka, gdje se organiziraju susreti, molitve i druženja.
+                    Vrhunac vožnje je dolazak u Vukovar, gdje biciklisti zajedno sudjeluju
+                    u koloni sjećanja, obilaze memorijalne lokalitete i odaju počast na mjestima stradanja,
+                    uključujući Ovčaru i Trpinjsku cestu.
+                </p>
+                <p>
+                    Maraton "Srcem za Vukovar" nije samo sportski izazov, već duhovno i emocionalno
+                    iskustvo koje okuplja ljude, gradi zajedništvo i šalje snažnu poruku mira i poštovanja.
+                    Posebno ponosni ističemo i najmlađe sudionike koji hrabro i u cijelosti odvoze ovu
+                    tešku, ali časnu rutu.
+                </p>
+                <p>
+                    Biciklistički maraton "Srcem za Vukovar" ostaje trajna vrijednost našeg kluba i društva –
+                    dokaz da vožnjom možemo pričati priču koja ne smije biti zaboravljena.
+                </p>
+            </div>
+            <aside class="info-kartica">
+                <h3>Kratke informacije</h3>
+                <p><strong>Vrsta:</strong> memorijalni maraton</p>
+                <p><strong>Dužina:</strong> više od 300 km</p>
+                <p><strong>Cilj:</strong> Vukovar</p>
+                <p><strong>Obilježje:</strong> sjećanje, zajedništvo i poštovanje</p>
+            </aside>
+        </div>
+
+        <h3>Fotografije s maratona:</h3>
+        <div class="slideshow">
+            <img src="slike/vukovar1.jpg" class="active" alt="Vukovar 1">
+            <img src="slike/vukovar2.jpg" alt="Vukovar 2">
+            <img src="slike/vukovar3.jpg" alt="Vukovar 3">
+            <img src="slike/vukovar4.jpg" alt="Vukovar 4">
+            <img src="slike/vukovar5.jpg" alt="Vukovar 5">
+            <img src="slike/vukovar6.jpg" alt="Vukovar 6">
+            <img src="slike/vukovar7.jpg" alt="Vukovar 7">
+            <img src="slike/vukovar8.jpg" alt="Vukovar 8">
+            <img src="slike/vukovar9.jpg" alt="Vukovar 9">
+            <img src="slike/vukovar10.jpg" alt="Vukovar 10">
+            <img src="slike/vukovar11.jpg" alt="Vukovar 11">
+            <img src="slike/vukovar12.jpg" alt="Vukovar 12">
+        </div>
+        
+        <h3>Videozapis biciklijade iz 2022. godine:</h3>
+        <video class="video-klub" controls preload="metadata">
+            <source src="video/vukovar2022.mp4" type="video/mp4">
+            Vaš preglednik ne podržava video element.
+        </video>
+
+        <p>
+            Godine 2022. lokalni medij Radio Slatina pratio je i izvještavao o biciklističkom maratonu
+            "Srcem za Vukovar", u kojem su sudjelovali članovi BK Rama Zagreb. Njihova vožnja,
+            ustrajnost i poruka koju su tom prilikom nosili prepoznata je kao vrijedan doprinos
+            obilježavanju Dana sjećanja.
+        </p>
+
+        <p>
+            <a href="https://www.radioslatina.hr/sudionici-biciklistickog-maratona-srcem-za-vukovar-nastavili-svoje-putovanje-iz-slatine-za-vukovar/" target="_blank">
+                Članak od Radija Slatina
+            </a>
+        </p>
+    </div>
+
+    <p class="back-top">
+        <a href="#vrh">⬆ Povratak na vrh stranice</a>
+    </p>
+
+    <div class="footer">
+        <p>&copy; BK Rama Zagreb | Autor: Roberto Zelenika</p>
+    </div>
+
+    <script>
+        const slideshows = document.querySelectorAll(".slideshow");
+
+        slideshows.forEach(slideshow => {
+            const slike = slideshow.querySelectorAll("img");
+            let trenutna = 0;
+
+            if (slike.length > 1) {
+                setInterval(() => {
+                    slike[trenutna].classList.remove("active");
+                    trenutna = (trenutna + 1) % slike.length;
+                    slike[trenutna].classList.add("active");
+                }, 3000);
+            }
+        });
+    </script>
+
+    <script>
+        const gumbTeme = document.getElementById("theme-toggle");
+
+        function osvjeziGumbTeme() {
+            if (!gumbTeme) return;
+            if (document.documentElement.classList.contains("dark-mode")) {
+                gumbTeme.textContent = "☀️ Svijetli način";
+            } else {
+                gumbTeme.textContent = "🌙 Tamni način";
+            }
+        }
+
+        if (gumbTeme) {
+            gumbTeme.addEventListener("click", () => {
+                document.documentElement.classList.toggle("dark-mode");
+                const tamniNacin = document.documentElement.classList.contains("dark-mode");
+                localStorage.setItem("tema", tamniNacin ? "tamno" : "svijetlo");
+                osvjeziGumbTeme();
+            });
+        }
+
+        osvjeziGumbTeme();
+    </script>
+</body>
+</html>

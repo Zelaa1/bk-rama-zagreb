@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novosti - BK Rama Zagreb</title>
+    <script>
+        (function() {
+            const spremljenaTema = localStorage.getItem("tema");
+            if (spremljenaTema === "tamno") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="vrh">
+    <div class="header">
+        <h1>Novosti</h1>
+        <p>Najnovije informacije i događaji iz kluba</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Početna</a>
+        <a href="o_nama.html">O nama</a>
+        <a href="biciklijade.html">Biciklijade</a>
+        <a href="novosti.html" class="active">Novosti</a>
+        <a href="kontakt.html">Kontakt</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Tamni način</button>
+        
+    </div>
+
+    <div class="novost">
+        <h3>Najava memorijalne biciklijade "Marijofil Crnjac - Brzi"</h3>
+        <small>Objavljeno: 10. svibnja 2026. | Planirano održavanje: kraj svibnja 2026.</small>
+        <p>
+            BK Rama Zagreb najavljuje memorijalnu biciklijadu u čast našeg prerano preminulog člana
+            Marijofila Crnjca - Brzog. Vožnja je planirana krajem svibnja, a kao i svake godine okuplja
+            članove kluba, prijatelje, obitelj i sve ljude koji žele vožnjom sačuvati uspomenu na Brzog.
+        </p>
+        <p>
+            Ruta će biti laganijeg karaktera kako bi se mogli priključiti i rekreativci. Detaljnije informacije
+            o vremenu polaska i okupljanju bit će objavljene nakon konačnog dogovora organizacije.
+        </p>
+        <p class="istaknuto">
+            Svi članovi i prijatelji kluba pozvani su da se pridruže i sudjeluju u zajedničkoj memorijalnoj vožnji.
+        </p>
+    </div>
+
+    <div class="novost">
+        <h3>Najava klupske vožnje za svetog Antuna</h3>
+        <small>Objavljeno: 3. svibnja 2026. | Planirano održavanje: oko 13. lipnja 2026.</small>
+        <p>
+            U lipnju se planira klupska vožnja povodom blagdana svetog Antuna. Vožnja će se održati oko
+            13. lipnja, a namijenjena je članovima kluba, prijateljima i svim ljubiteljima biciklizma koji žele
+            sudjelovati u zajedničkom druženju i rekreaciji.
+        </p>
+        <p>
+            Ova vožnja svake godine ima poseban značaj za članove kluba jer spaja sportski dio, tradiciju
+            i druženje. Točan raspored, vrijeme polaska i detalji rute bit će dogovoreni i objavljeni prije održavanja.
+        </p>
+        <p>
+            Za dodatne informacije ili pitanja možete se javiti putem naše <a href="kontakt.html">kontakt stranice</a>.
+        </p>
+    </div>
+
+    <div class="novost">
+        <h3>Predstavljen novi klupski dres BK Rama Zagreb</h3>
+        <small>Objavljeno: 15. ožujka 2026.</small>
+        <p>
+            BK Rama Zagreb predstavio je novi klupski dres koji će članovi koristiti na vožnjama,
+            biciklijadama i drugim događanjima. Dres je izrađen kako bi članovi kluba bili prepoznatljivi
+            na cesti, ali i kako bi se dodatno naglasio zajednički identitet kluba.
+        </p>
+        <p>
+            Članovi koji žele saznati više informacija o dostupnosti dresa, veličinama ili načinu naručivanja
+            mogu nam se javiti putem <a href="kontakt.html">kontakt stranice</a>.
+        </p>
+        <p class="istaknuto">
+            Za dodatne informacije javite nam se putem kontakt obrasca.
+        </p>
+    </div>
+
+    <div class="novost">
+        <h3>Održana skupština BK Rama Zagreb</h3>
+        <small>Datum održavanja: 20. prosinca 2025.</small>
+        <p>
+            Dana 20. prosinca 2025. održana je skupština BK Rama Zagreb na kojoj su se okupili članovi kluba
+            i razgovarali o dosadašnjem radu, provedenim vožnjama i planovima za nadolazeću sezonu.
+        </p>
+        <p>
+            Na skupštini su razmotrene aktivnosti iz prethodne godine, dogovarane su buduće klupske vožnje
+            i istaknuta je važnost zajedništva među članovima. Posebno se razgovaralo o nastavku organizacije
+            memorijalnih i tradicionalnih biciklijada te o daljnjem razvoju kluba.
+        </p>
+        <p>
+            Zahvaljujemo svim članovima na dolasku, prijedlozima i podršci u radu kluba.
+        </p>
+    </div>
+
+    <p class="back-top">
+        <a href="#vrh">⬆ Povratak na vrh stranice</a>
+    </p>
+
+    <div class="footer">
+        <p>&copy; BK Rama Zagreb | Autor: Roberto Zelenika</p>
+    </div>
+
+    <script>
+        const gumbTeme = document.getElementById("theme-toggle");
+
+        function osvjeziGumbTeme() {
+            if (!gumbTeme) return;
+            if (document.documentElement.classList.contains("dark-mode")) {
+                gumbTeme.textContent = "☀️ Svijetli način";
+            } else {
+                gumbTeme.textContent = "🌙 Tamni način";
+            }
+        }
+
+        if (gumbTeme) {
+            gumbTeme.addEventListener("click", () => {
+                document.documentElement.classList.toggle("dark-mode");
+                const tamniNacin = document.documentElement.classList.contains("dark-mode");
+                localStorage.setItem("tema", tamniNacin ? "tamno" : "svijetlo");
+                osvjeziGumbTeme();
+            });
+        }
+
+        osvjeziGumbTeme();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BK Rama Zagreb</title>
+    <script>
+        (function() {
+            const spremljenaTema = localStorage.getItem("tema");
+            if (spremljenaTema === "tamno") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="vrh">
+    <div class="header">
+        <h1>BK Rama Zagreb</h1>
+        <p>Biciklistički klub iz Zagreba</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html" class="active">Početna</a>
+        <a href="o_nama.html">O nama</a>
+        <a href="biciklijade.html">Biciklijade</a>
+        <a href="novosti.html">Novosti</a>
+        <a href="kontakt.html">Kontakt</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Tamni način</button>
+        
+    </div>
+
+    <div class="main">
+        <h2>Dobrodošli!</h2>
+        <p>
+            Dobrodošli na službenu web stranicu BK Rama Zagreb! Ovdje možete pronaći razne informacije
+            o našem biciklističkom klubu, aktivnostima, događanjima i članovima.
+        </p>
+        <p>
+            Na stranici možete pratiti novosti, saznati više o našim
+            tradicionalnim biciklijadama i utrkama, pregledati fotografije iz aktivnosti te stupiti u kontakt s nama.
+            Cilj nam je promovirati biciklizam, zajedništvo i zdrav način života.
+        </p>
+        <p>
+            Pregledajte sadržaj i upoznajte našu strastvenu zajednicu na dva kotača!
+        </p>
+    
+        <img src="slike/utrka1.jpg" alt="Utrka" class="slika">
+    </div>
+    
+    <p class="back-top">
+        <a href="#vrh">⬆ Povratak na vrh stranice</a>
+    </p>    
+
+    <div class="footer">
+        <p>&copy; BK Rama Zagreb | Autor: Roberto Zelenika</p>
+    </div>
+
+    <script>
+        const gumbTeme = document.getElementById("theme-toggle");
+
+        function osvjeziGumbTeme() {
+            if (!gumbTeme) return;
+            if (document.documentElement.classList.contains("dark-mode")) {
+                gumbTeme.textContent = "☀️ Svijetli način";
+            } else {
+                gumbTeme.textContent = "🌙 Tamni način";
+            }
+        }
+
+        if (gumbTeme) {
+            gumbTeme.addEventListener("click", () => {
+                document.documentElement.classList.toggle("dark-mode");
+                const tamniNacin = document.documentElement.classList.contains("dark-mode");
+                localStorage.setItem("tema", tamniNacin ? "tamno" : "svijetlo");
+                osvjeziGumbTeme();
+            });
+        }
+
+        osvjeziGumbTeme();
+    </script>
+</body>
+</html>

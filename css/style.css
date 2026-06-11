@@ -1,0 +1,370 @@
+:root {
+    --pozadina: #f4f6f8;
+    --tekst: #202832;
+    --kartica: #ffffff;
+    --primarna: #2e3d49;
+    --primarna-tamna: #1a252f;
+    --naslov: #2e3d49;
+    --link: #0b67b2;
+    --obrub: #d5dbe1;
+    --sjena: rgba(0, 0, 0, 0.08);
+    --sjena-jaca: rgba(0, 0, 0, 0.22);
+    --istaknuto: #c0392b;
+    --mutno: #666666;
+    --polje: #ffffff;
+}
+
+html.dark-mode {
+    --pozadina: #121820;
+    --tekst: #e8edf2;
+    --kartica: #1d2732;
+    --primarna: #3c4f5f;
+    --primarna-tamna: #0d131a;
+    --naslov: #f2f5f7;
+    --link: #7fc1ff;
+    --obrub: #344454;
+    --sjena: rgba(0, 0, 0, 0.32);
+    --sjena-jaca: rgba(0, 0, 0, 0.45);
+    --istaknuto: #ff8b7f;
+    --mutno: #bcc6cf;
+    --polje: #111922;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--pozadina);
+    color: var(--tekst);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header {
+    background-image: linear-gradient(rgba(15, 32, 60, 0.35), rgba(15, 32, 60, 0.35)), url("../slike/logo.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--primarna);
+    color: white;
+    padding: 120px 20px;
+    text-align: center;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+html.dark-mode .header {
+    background-image: linear-gradient(rgba(5, 10, 18, 0.58), rgba(5, 10, 18, 0.58)), url("../slike/logo.png");
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+.header p {
+    margin: 10px 0 0;
+    font-size: 18px;
+}
+
+.nav {
+    background-color: var(--primarna-tamna);
+    text-align: center;
+    padding: 0 180px 0 8px;
+    position: relative;
+    min-height: 52px;
+}
+
+.nav a,
+.theme-toggle {
+    color: white;
+    display: inline-block;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.nav a:hover,
+.nav a.active,
+.theme-toggle:hover {
+    background-color: var(--primarna);
+}
+
+.theme-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+    margin-left: 0;
+    padding: 9px 16px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.theme-toggle:hover {
+    transform: translateY(-50%);
+}
+
+.main,
+.novost {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: var(--kartica);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px var(--sjena);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main h2,
+.novost h3 {
+    margin-top: 0;
+    color: var(--naslov);
+}
+
+h3 {
+    color: var(--naslov);
+}
+
+a {
+    color: var(--link);
+}
+
+.slika {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 20px auto;
+    border: 3px solid var(--primarna);
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slika:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 18px var(--sjena-jaca);
+}
+
+.slideshow {
+    width: 100%;
+    max-width: 650px;
+    height: 420px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--primarna);
+    border-radius: 10px;
+    background-color: var(--primarna-tamna);
+    box-shadow: 0 5px 14px var(--sjena-jaca);
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1s ease-in-out, transform 0.4s ease;
+}
+
+.slideshow img.active {
+    opacity: 1;
+}
+
+.slideshow:hover img.active {
+    transform: scale(1.05);
+}
+
+.video-klub {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 20px auto;
+    border: 3px solid var(--primarna);
+    border-radius: 10px;
+    background-color: #000;
+}
+
+.novost {
+    border-left: 5px solid var(--primarna);
+}
+
+.novost small {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--mutno);
+    font-weight: bold;
+}
+
+.novost-slika {
+    width: 100%;
+    max-width: 620px;
+    display: block;
+    margin: 18px auto;
+    border-radius: 10px;
+    border: 3px solid var(--primarna);
+    box-shadow: 0 5px 14px var(--sjena);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.novost-slika:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 18px var(--sjena-jaca);
+}
+
+.istaknuto {
+    font-weight: bold;
+    color: var(--istaknuto);
+}
+
+.biciklijada-sadrzaj {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 24px;
+    align-items: start;
+}
+
+.info-kartica {
+    background: linear-gradient(180deg, rgba(46, 61, 73, 0.10), rgba(46, 61, 73, 0.03));
+    border: 1px solid var(--obrub);
+    border-left: 5px solid var(--primarna);
+    border-radius: 10px;
+    padding: 18px;
+    position: sticky;
+    top: 16px;
+}
+
+.info-kartica h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.info-kartica p {
+    margin: 9px 0;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label,
+input,
+textarea {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+input,
+textarea {
+    padding: 10px;
+    border: 1px solid var(--obrub);
+    border-radius: 5px;
+    background-color: var(--polje);
+    color: var(--tekst);
+}
+
+input[type="file"] {
+    padding: 9px;
+    background-color: var(--kartica);
+}
+
+.napomena-forme {
+    margin-top: -5px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--mutno);
+}
+
+button {
+    padding: 12px;
+    background-color: var(--primarna);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--primarna-tamna);
+}
+
+.back-top {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 25px;
+    text-align: right;
+}
+
+.footer {
+    background-color: var(--primarna);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+@media (max-width: 800px) {
+    .biciklijada-sadrzaj {
+        grid-template-columns: 1fr;
+    }
+
+    .info-kartica {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        padding: 80px 15px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .nav {
+        padding: 0;
+    }
+
+    .nav a,
+    .theme-toggle {
+        display: block;
+        width: 100%;
+        border-radius: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 0;
+        position: static;
+        transform: none;
+    }
+
+    .theme-toggle:hover {
+        transform: none;
+    }
+
+    .main,
+    .novost {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .slideshow {
+        height: 280px;
+    }
+}

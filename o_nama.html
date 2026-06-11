@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O nama - BK Rama Zagreb</title>
+    <script>
+        (function() {
+            const spremljenaTema = localStorage.getItem("tema");
+            if (spremljenaTema === "tamno") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="vrh">
+    <div class="header">
+        <h1>O nama</h1>
+        <p>Saznajte više o našem klubu</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Početna</a>
+        <a href="o_nama.html" class="active">O nama</a>
+        <a href="biciklijade.html">Biciklijade</a>
+        <a href="novosti.html">Novosti</a>
+        <a href="kontakt.html">Kontakt</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Tamni način</button>
+        
+    </div>
+
+
+    <div class="main">
+        <h2>O klubu</h2>
+        <p>
+            BK Rama Zagreb osnovan je 23. listopada 2017. godine s ciljem okupljanja zaljubljenika u biciklizam i promicanja
+            zdravog načina života. Klub okuplja članove svih dobnih skupina, od djece do umirovljenika, i njeguje
+            duh zajedništva, prijateljstva i sporta.
+        </p>
+        <p>
+            Kroz godine postojanja, organizirali smo brojne biciklijade, utrke, humanitarne vožnje i rekreativne
+            izlete, a naši članovi redovito sudjeluju i na nacionalnim i međunarodnim biciklističkim događanjima.
+            Posebnu pažnju posvećujemo mladima, koje potičemo na aktivan i zdrav život kroz sport i zajedništvo.
+        </p>
+        <p>
+            Naša "baza" je caffe bar Double A, gdje započinju mnoge vožnje i ideje. Klub je utemeljen na volonterstvu
+            i entuzijazmu te smo ponosni na obiteljsku atmosferu i međusobno poštovanje koje njegujemo.
+        </p>
+        <p>
+            Ako voliš biciklizam, prirodu, dobru ekipu i nezaboravne vožnje – BK Rama Zagreb je pravo mjesto za tebe!
+            Pridruži nam se i postani dio naše biciklističke obitelji.
+        </p>
+    
+        <h3>Fotografije kroz godine:</h3>
+        <div class="slideshow">
+            <img src="slike/onama1.jpg" class="active" alt="O nama 1">
+            <img src="slike/onama2.jpg" alt="O nama 2">
+            <img src="slike/onama3.jpg" alt="O nama 3">
+            <img src="slike/onama4.jpg" alt="O nama 4">
+        </div>
+    </div>
+    
+    <p class="back-top">
+        <a href="#vrh">⬆ Povratak na vrh stranice</a>
+    </p>
+
+
+    <div class="footer">
+        <p>&copy; BK Rama Zagreb | Autor: Roberto Zelenika</p>
+    </div>
+
+    <script>
+        const slideshows = document.querySelectorAll(".slideshow");
+
+        slideshows.forEach(slideshow => {
+            const slike = slideshow.querySelectorAll("img");
+            let trenutna = 0;
+
+            if (slike.length > 1) {
+                setInterval(() => {
+                    slike[trenutna].classList.remove("active");
+                    trenutna = (trenutna + 1) % slike.length;
+                    slike[trenutna].classList.add("active");
+                }, 3000);
+            }
+        });
+    </script>
+    
+
+    <script>
+        const gumbTeme = document.getElementById("theme-toggle");
+
+        function osvjeziGumbTeme() {
+            if (!gumbTeme) return;
+            if (document.documentElement.classList.contains("dark-mode")) {
+                gumbTeme.textContent = "☀️ Svijetli način";
+            } else {
+                gumbTeme.textContent = "🌙 Tamni način";
+            }
+        }
+
+        if (gumbTeme) {
+            gumbTeme.addEventListener("click", () => {
+                document.documentElement.classList.toggle("dark-mode");
+                const tamniNacin = document.documentElement.classList.contains("dark-mode");
+                localStorage.setItem("tema", tamniNacin ? "tamno" : "svijetlo");
+                osvjeziGumbTeme();
+            });
+        }
+
+        osvjeziGumbTeme();
+    </script>
+</body>
+</html>

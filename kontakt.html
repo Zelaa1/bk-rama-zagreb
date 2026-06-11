@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt - BK Rama Zagreb</title>
+    <script>
+        (function() {
+            const spremljenaTema = localStorage.getItem("tema");
+            if (spremljenaTema === "tamno") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="vrh">
+    <div class="header">
+        <h1>Kontakt</h1>
+        <p>Stupite u kontakt s nama</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Početna</a>
+        <a href="o_nama.html">O nama</a>
+        <a href="biciklijade.html">Biciklijade</a>
+        <a href="novosti.html">Novosti</a>
+        <a href="kontakt.html" class="active">Kontakt</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Tamni način</button>
+        
+    </div>
+
+
+    <div class="main">
+        <h2>Pošaljite poruku</h2>
+        <p>Za pitanja, prijedloge ili dogovor oko vožnji možete nam se javiti putem kontakt obrasca.</p>
+
+        <div class="form-container">
+            <form action="https://formspree.io/f/xvgrpvjp" method="post" enctype="multipart/form-data">
+                <label for="ime">Ime i prezime:</label>
+                <input type="text" id="ime" name="ime" required>
+
+                <label for="email">Email adresa:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="poruka">Vaša poruka:</label>
+                <textarea id="poruka" name="poruka" rows="5" required></textarea>
+
+                <label for="datoteka">Dodaj datoteku (nije obavezno):</label>
+                <input type="file" id="datoteka" name="datoteka" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                <p class="napomena-forme">Moguće je priložiti fotografiju ili dokument. Ova mogućnost predviđena je za buduću nadogradnju stranice.</p>
+
+                <button type="submit">Pošalji</button>
+            </form>
+        </div>
+    </div>
+
+    <p class="back-top">
+        <a href="#vrh">⬆ Povratak na vrh stranice</a>
+    </p>
+
+    <div class="footer">
+        <p>&copy; BK Rama Zagreb | Autor: Roberto Zelenika</p>
+    </div>
+
+    <script>
+        const gumbTeme = document.getElementById("theme-toggle");
+
+        function osvjeziGumbTeme() {
+            if (!gumbTeme) return;
+            if (document.documentElement.classList.contains("dark-mode")) {
+                gumbTeme.textContent = "☀️ Svijetli način";
+            } else {
+                gumbTeme.textContent = "🌙 Tamni način";
+            }
+        }
+
+        if (gumbTeme) {
+            gumbTeme.addEventListener("click", () => {
+                document.documentElement.classList.toggle("dark-mode");
+                const tamniNacin = document.documentElement.classList.contains("dark-mode");
+                localStorage.setItem("tema", tamniNacin ? "tamno" : "svijetlo");
+                osvjeziGumbTeme();
+            });
+        }
+
+        osvjeziGumbTeme();
+    </script>
+</body>
+</html>
